@@ -1,0 +1,22 @@
+### Generic Json Parser To Read Json Context
+
+#### How to use in a your own code
+`GsonManager.getContext(<map of composite objects>, <Json String>, <Returning Type>);`
+
+**For Composite Objects, an adapter has to be written defining how to create an Object**
+<br>Date Objects are composite Objects and so we have to introduce Date Objects to Gson. A class written implementing `java JsonDeserializer` interface is used to introduce each other.
+<br>**Note:** This is for Deserialization only. And what is within the `deserialize(...)` method may vary from developer to developer.
+```java
+public class DateDeserializerAdapter implements JsonDeserializer<Date> {
+    @Override
+    public Date deserialize(JsonElement json, Type type, JsonDeserializationContext jdc) throws JsonParseException {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            return sdf.parse(json.getAsString());
+        } catch (ParseException ex) {
+            System.out.println("Exception : " + ex.getMessage());
+            return null;
+        }
+    }
+}
+```
