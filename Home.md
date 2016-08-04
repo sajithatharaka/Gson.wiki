@@ -23,6 +23,8 @@ Json String - Instead of Json file, Json String is passed
  //============= Instead of Json file, Json String is passed =========================================
     String s = "{name:'Sajitha',id:'ST-001',date:'2016-07-09',age:24,subjects:['Maths','English'],module:{id:'MD00-CS',name:'Secure Systems'}}";
 ```
+How to use it in your application
+
 `GsonManager.getContext(<map of composite objects>, <Json String>, <Returning Type>);`
 
 **For Composite Objects, an adapter has to be written defining how to create an Object**
